@@ -1,0 +1,10 @@
+Customer ID,First name,Last name,Street,City,Postcode,Country,Email,Phone
+1001,JANA,KOVÁČOVÁ,Hlvaná 1,Kosice,04001,Slovakia,jana.kovacova@gmial.com,0905 123 456
+1002,Pert,Novák,Vinohradska 12,Praha,12000,Czechia,,+420 601 123 456
+1003,Martin,Horváth,Obchodná 24,Bratislava,811 06,Slovakia,martin.horvath@example,0905 12
+1004,Anna,Kowalska,Marszałkowska 10,Warszawa,00590,Poland,anna.kowalska@example.com,601 234 567
+1005,asdf,asdf,Friedrichstrasse 43,Berlin,10969,Germany,,030 1234567
+1006,Lukas,gruber,Mariahilfer Strasse 77,1060 Wien,,Austria,Lukas.Gruber@FORMHINT.com,
+1007,Mária,Tóthová,Hlavná 1,Košice,81101,Slovakia,,+421 905 123 456
+1008,Claire,Martin,12 rue de Rivoli,Paris,75004,France,,
+1009,Ivan,Kolar,Masarykova 5,Brno,602 00,Czechia,,601123456

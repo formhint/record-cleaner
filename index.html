@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <!-- The page runs only its own files and talks only to the API: whatever a file holds, it can't be sent elsewhere. -->
+    <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self'; connect-src https://api.formhint.com; base-uri 'none'; form-action 'none'" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Clean up a customer list: free, in your browser | formhint</title>
+    <meta name="description" content="Upload a CSV or Excel file of customers and get it back with addresses, emails, phone numbers and names corrected. Free and open source; you confirm every guess." />
+    <link rel="canonical" href="https://formhint.github.io/record-cleaner/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Clean up your customer list" />
+    <meta property="og:description" content="Addresses, emails, phone numbers and names in a CSV or Excel file, put right in your browser. Free and open source." />
+    <meta property="og:url" content="https://formhint.github.io/record-cleaner/" />
+    <meta property="og:image" content="https://formhint.com/og.png?v=2" />
+    <meta name="theme-color" content="#f5f1ea" />
+    <link rel="icon" href="favicon.svg" type="image/svg+xml" />
+    <link rel="preload" href="fonts/red-hat-text-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="stylesheet" href="css/app.css" />
+    <script type="module" src="js/main.js"></script>
+  </head>
+  <body>
+    <header class="bar">
+      <div class="container">
+        <a class="brand" href="https://formhint.com/" data-site="/">
+          <svg width="28" height="28" viewBox="0 0 40 40" aria-hidden="true">
+            <rect class="logo-line" x="5" y="11" width="30" height="18" rx="5" />
+            <path class="logo-line" d="M11.5 16.5v7" />
+            <circle class="logo-dot" cx="26" cy="20" r="3.4" />
+          </svg>
+          <span>formhint</span>
+        </a>
+        <span class="product">record cleaner</span>
+        <nav>
+          <a href="https://formhint.com/docs/#correct" data-site="/docs/#correct" data-t="nav.docs">API docs</a>
+          <a href="https://github.com/formhint/record-cleaner" data-t="nav.source">Source code</a>
+        </nav>
+        <label class="language">
+          <span class="visually-hidden" data-t="nav.language">Language</span>
+          <select id="language">
+            <option value="en">English</option>
+            <option value="sk">Slovenčina</option>
+            <option value="cs">Čeština</option>
+          </select>
+        </label>
+      </div>
+    </header>
+
+    <main class="container">
+      <section id="start">
+        <h1 data-t="start.title">Clean up your customer list</h1>
+        <p class="lead" data-t="start.lead">Upload a CSV or Excel file. You get it back with addresses, emails, phone numbers and names put right, and every guess waits for your yes.</p>
+
+        <div id="resume" class="card resume" hidden></div>
+
+        <div id="drop" class="card drop">
+          <p class="drop-title" data-t="start.drop">Drop a CSV or Excel file here</p>
+          <div class="actions">
+            <label class="btn btn-primary">
+              <input id="file" type="file" accept=".csv,.tsv,.txt,.xlsx,.xlsm,text/csv,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet" />
+              <span data-t="start.choose">Choose a file</span>
+            </label>
+            <button id="sample" type="button" class="link-button" data-t="start.sample">Try it with 9 made-up customers</button>
+          </div>
+          <p class="hint" data-t="start.local">The file is opened in your browser. Nothing is sent until you press Start.</p>
+          <p id="file-status" class="file-status" role="status"></p>
+        </div>
+
+        <h2 data-t="example.title">What is certain, what is a guess, what is wrong</h2>
+        <!-- Three of the recorded answers in js/sample.js. -->
+        <table class="ledger example">
+          <thead>
+            <tr>
+              <th scope="col" data-t="example.file">In your file</th>
+              <th scope="col" data-t="example.new">In the new file</th>
+              <th scope="col" data-t="example.what">What happened</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Friedrichstrasse 43, 10969 Berlin</td>
+              <td><mark>Friedrichstraße</mark> 43, 10969 Berlin</td>
+              <td data-t="example.fixed">Certain, so it's corrected right away.</td>
+            </tr>
+            <tr>
+              <td>Hlvaná 1, 04001 Kosice</td>
+              <td>Hlvaná 1, <mark>040 01 Košice</mark></td>
+              <td data-t="example.guess">The accent and the postcode are certain. The street is a guess: did they mean Hlavná?</td>
+            </tr>
+            <tr>
+              <td>martin.horvath@example</td>
+              <td>martin.horvath@example</td>
+              <td data-t="example.problem">Not an email address. It stays as it is, and a new column says why.</td>
+            </tr>
+          </tbody>
+        </table>
+
+        <div class="facts">
+          <div>
+            <h2 data-t="data.title">Where your data goes</h2>
+            <ul>
+              <li data-t="data.1">The page reads the file itself. Only the columns you pick are sent, over HTTPS to api.formhint.com.</li>
+              <li data-t="data.2">formhint doesn't store or log the records it checks.</li>
+              <li data-t="data.3">Your progress is saved in this browser until you delete it. Your API key isn't saved.</li>
+              <li data-t="data.4">The page has no analytics and no cookies, and its code is open.</li>
+            </ul>
+          </div>
+          <div>
+            <h2 data-t="cost.title">What it costs</h2>
+            <ul>
+              <li data-t="cost.1">Nothing. You need a formhint API key, which is free and has 50,000 requests a day.</li>
+              <li data-t="cost.2">Each value checked takes one request: the address, the email, the phone number, the IBAN, and the names with the company together. That is 12,500 records a day with an address, an email, a phone number and a name.</li>
+              <li data-t="cost.3">A longer list carries on the next day, in an open tab by itself.</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <section id="columns" hidden></section>
+      <section id="work" hidden></section>
+    </main>
+  </body>
+</html>
