@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { costOf, estimate, isEmpty, recordOf } from "../js/records.js";
+import { estimate, isEmpty, recordOf } from "../js/records.js";
 import { batchFrom } from "../js/run.js";
 
 /** @type {import("../js/records.js").Plan} */
@@ -18,24 +18,20 @@ test("what the API would refuse the whole batch for stays at home", () => {
   assert.deepEqual(recordOf(["", "x".repeat(121), "Košice"], 1, plan), { id: 1, city: "Košice", cc: "sk" });
 });
 
-test("a value costs one request, the names together one, an address only with its town and country", () => {
-  assert.equal(costOf({ id: 1, cc: "sk", city: "Košice", street: "Hlavná", email: "a@b.sk", first_name: "J", last_name: "N", company: "F" }), 3);
-  assert.equal(costOf({ id: 1, city: "Košice", street: "Hlavná" }), 0);
-  assert.equal(costOf({ id: 1, cc: "sk", street: "Hlavná", phone: "1", iban: "2" }), 2);
+test("a record with a country alone has nothing to send", () => {
   assert.ok(isEmpty({ id: 1, cc: "sk" }));
+  assert.ok(!isEmpty({ id: 1, city: "Košice" }));
 });
 
-test("the estimate counts records, requests and what can't be checked", () => {
+test("the estimate counts records and what can't be checked", () => {
   const found = estimate(table(["Ján", "Hlavná 1", "Košice", "SK", "a@b.sk"], ["", "", "", "", ""], ["Eva", "Dlhá", "Brno", "Čekso", ""]), { ...plan, country: "" });
-  assert.deepEqual(found, { records: 2, requests: 4, withoutCountry: 0, countries: [["sk", 1]], unread: [["Čekso", 1]] });
+  assert.deepEqual(found, { records: 2, withoutCountry: 0, countries: [["sk", 1]], unread: [["Čekso", 1]] });
   assert.equal(estimate(table(["", "Dlhá", "Brno"]), { ...plan, country: "" }).withoutCountry, 1);
 });
 
-test("a batch holds as many records as it may and the quota pays for, and skips empty rows", () => {
+test("a batch holds as many records as it may, and skips empty rows", () => {
   const rows = table(["A", "", "", "", "a@b.sk"], [], ["B", "", "", "", "b@b.sk"], ["C"]);
   assert.deepEqual(batchFrom(rows, plan, 1, 2).records.map(({ id }) => id), [1, 3]);
   assert.equal(batchFrom(rows, plan, 1, 2).next, 4);
-  const poor = batchFrom(rows, plan, 1, 100, 3);
-  assert.deepEqual([poor.records.length, poor.next], [1, 3]);
-  assert.deepEqual(batchFrom(rows, plan, 1, 100, 1), { records: [], next: 1 });
+  assert.deepEqual(batchFrom(rows, plan, 1, 0), { records: [], next: 1 });
 });

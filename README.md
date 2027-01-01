@@ -20,7 +20,7 @@ There is a sample with nine made-up customers on the page. It needs no key and s
 
 A formhint API key **with no sites listed**. [Create an account](https://formhint.com/register/), then a key in the [dashboard](https://formhint.com/dashboard/), and leave its sites empty. It's free and has 50,000 requests a day.
 
-Each value checked takes one request: the address, the email, the phone number, the IBAN, and the names with the company together. 12,500 records with an address, an email, a phone number and a name fit in a day. When the day's requests run out, the page waits and goes on by itself, or you close it and come back later.
+Each record takes one request, however many of its values are checked, so 50,000 records fit in a day. When the day's requests run out, the page waits and goes on by itself, or you close it and come back later.
 
 ## Where the data goes
 

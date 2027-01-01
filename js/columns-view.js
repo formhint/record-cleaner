@@ -182,7 +182,7 @@ export function showColumns(root, { table, plan, key, sample, replaces }, on) {
 /** @param {ReturnType<typeof estimate>} found @param {Plan} plan */
 function totals(found, { mapping }) {
   if (!found.records) return [h("p", { className: "notice notice-warn" }, t("start2.nofields"))];
-  const days = Math.ceil(found.requests / DAILY_LIMIT);
+  const days = Math.ceil(found.records / DAILY_LIMIT);
   const display = new Intl.DisplayNames([language], { type: "region" });
   const country = (/** @type {[string, number]} */ [code, n]) => `${display.of(code.toUpperCase())} (${n.toLocaleString(language)})`;
   const some = (/** @type {string[]} */ list) => list.slice(0, LISTED).join(", ") + (list.length > LISTED ? ", …" : "");
@@ -191,10 +191,7 @@ function totals(found, { mapping }) {
   const address = mapping.street !== undefined || mapping.postcode !== undefined || mapping.number !== undefined;
   const warning = (/** @type {string} */ text) => h("p", { className: "notice notice-warn" }, text);
   return [
-    h("p", {}, h("strong", {}, t("start2.total", {
-      records: t("start2.records", { n: found.records }),
-      requests: t("start2.requests", { n: found.requests }),
-    })), " ", days > 1 ? t("start2.days", { n: days, limit: DAILY_LIMIT }) : t("start2.fits", { limit: DAILY_LIMIT })),
+    h("p", {}, h("strong", {}, t("start2.records", { n: found.records })), " ", days > 1 ? t("start2.days", { n: days, limit: DAILY_LIMIT }) : t("start2.fits", { limit: DAILY_LIMIT })),
     mapping.cc !== undefined && found.countries.length > 0 && h("p", {}, t("start2.countries", { list: some(found.countries.map(country)) })),
     address && mapping.city === undefined && warning(t("start2.nocity")),
     unread > 0 && warning(t("start2.unread", { n: unread, list: some(found.unread.map(([cell]) => cell)) })),

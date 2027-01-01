@@ -1,7 +1,7 @@
 // The run over a file: batch after batch, as many as the key's day allows, and on from there when it has more.
 
 import { ApiError, BATCH_RECORDS, correct } from "./api.js";
-import { costOf, isEmpty, recordOf } from "./records.js";
+import { isEmpty, recordOf } from "./records.js";
 
 /** @typedef {import("./api.js").Answer} Answer */
 /** @typedef {import("./api.js").Quota} Quota */
@@ -36,24 +36,20 @@ async function waitUntil(until, signal) {
 }
 
 /**
- * The next records from a row on: at most `most` of them, and no dearer together than `left` requests.
+ * The next records from a row on, at most `most` of them.
  * @param {import("./table.js").Table} table
  * @param {import("./records.js").Plan} plan
  * @param {number} from
  * @param {number} most
- * @param {number} left
  */
-export function batchFrom(table, plan, from, most = BATCH_RECORDS, left = Infinity) {
+export function batchFrom(table, plan, from, most = BATCH_RECORDS) {
   /** @type {import("./records.js").ApiRecord[]} */
   const records = [];
-  let cost = 0;
   let next = from;
   for (; next < table.rows.length && records.length < most; next += 1) {
     const record = recordOf(table.rows[next] ?? [], next, plan);
     if (isEmpty(record)) continue;
-    if (cost + costOf(record) > left) break;
     records.push(record);
-    cost += costOf(record);
   }
   return { records, next };
 }
@@ -64,15 +60,16 @@ export function batchFrom(table, plan, from, most = BATCH_RECORDS, left = Infini
  * @param {Hooks} hooks
  */
 export async function run({ table, plan, key, from, signal }, { onBatch, onWait }) {
+  // The requests left today, a record being one.
   let left = Infinity;
   let most = BATCH_RECORDS;
   let failures = 0;
   while (from < table.rows.length) {
     signal.throwIfAborted();
-    const { records, next } = batchFrom(table, plan, from, most, left);
+    const { records, next } = batchFrom(table, plan, from, Math.min(most, left));
     if (!records.length) {
       if (next >= table.rows.length) return onBatch([], next, null);
-      // The next record costs more than is left. The API knows when the day is over, so it is asked.
+      // None is left. The API knows when the day is over, so it is asked.
       left = Infinity;
       most = 1;
       continue;

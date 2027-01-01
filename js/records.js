@@ -1,4 +1,4 @@
-// The table's rows as the API's records, and what checking them costs.
+// The table's rows as the API's records, and how many there are.
 
 import { readCountry } from "./countries.js";
 
@@ -36,26 +36,18 @@ export function recordOf(row, id, { mapping, country }) {
   return record;
 }
 
-/** The requests of the daily quota a record takes: one for each value checked, the names and the company together. */
-/** @param {ApiRecord} record */
-export function costOf(record) {
-  const names = record.name ?? record.first_name ?? record.last_name ?? record.company;
-  return [record.cc && record.city, record.email, record.phone, record.iban, names].filter(Boolean).length;
-}
-
 /** Whether there is anything in it to send. @param {ApiRecord} record */
 export function isEmpty({ id: _id, cc: _cc, ...values }) {
   return Object.keys(values).length === 0;
 }
 
 /**
- * What a run over the table takes, and what its country column says.
+ * How many records a run over the table sends, each one request of the daily quota, and what its country column says.
  * @param {import("./table.js").Table} table
  * @param {Plan} plan
  */
 export function estimate(table, plan) {
   let records = 0;
-  let requests = 0;
   // Rows whose address nobody can check: nothing tells the country, or the cell that should can't be read.
   let withoutCountry = 0;
   /** @type {Map<string, number>} */
@@ -67,7 +59,6 @@ export function estimate(table, plan) {
     const record = recordOf(row, at, plan);
     if (isEmpty(record)) continue;
     records += 1;
-    requests += costOf(record);
     if (record.cc) countries.set(record.cc, (countries.get(record.cc) ?? 0) + 1);
     else if (record.city) {
       const cell = plan.mapping.cc === undefined ? "" : (row[plan.mapping.cc] ?? "").trim();
@@ -76,5 +67,5 @@ export function estimate(table, plan) {
     }
   }
   const most = (/** @type {Map<string, number>} */ counts) => [...counts].sort((a, b) => b[1] - a[1]);
-  return { records, requests, withoutCountry, countries: most(countries), unread: most(unread) };
+  return { records, withoutCountry, countries: most(countries), unread: most(unread) };
 }

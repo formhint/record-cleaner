@@ -39,7 +39,7 @@ const en = {
 
   "cost.title": "What it costs",
   "cost.1": "Nothing. You need a formhint API key, which is free and has {limit} requests a day.",
-  "cost.2": "Each value checked takes one request: the address, the email, the phone number, the IBAN, and the names with the company together. That is {records} records a day with an address, an email, a phone number and a name.",
+  "cost.2": "Each record takes one request, however many of its values are checked. That is {limit} records a day.",
   "cost.3": "A longer list carries on the next day, in an open tab by itself.",
 
   "error.xls": "This is the older .xls format. Save it in Excel as .xlsx or CSV and choose it again.",
@@ -89,11 +89,9 @@ const en = {
   "start2.button": "Start",
   "start2.sample": "Show the result",
   "start2.sample.note": "These are made-up customers with recorded answers, so you need no key and nothing is sent.",
-  "start2.records": { one: "{n} record", other: "{n} records" },
-  "start2.requests": { one: "{n} request", other: "{n} requests" },
-  "start2.total": "{records}, {requests}.",
-  "start2.fits": "It fits in one day of a free key, which has {limit} requests a day.",
-  "start2.days": { one: "A free key has {limit} requests a day, so this takes {n} day.", other: "A free key has {limit} requests a day, so this takes {n} days." },
+  "start2.records": { one: "{n} record.", other: "{n} records." },
+  "start2.fits": "One request per record: it fits in one day of a free key, which has {limit} requests a day.",
+  "start2.days": { one: "One request per record, and a free key has {limit} a day, so this takes {n} day.", other: "One request per record, and a free key has {limit} a day, so this takes {n} days." },
   "start2.countries": "Countries found: {list}.",
   "start2.nofields": "Pick at least one column to check.",
   "start2.nocity": "Addresses are checked only with their town. Pick the column that holds it.",

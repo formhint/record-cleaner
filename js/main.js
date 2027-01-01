@@ -23,7 +23,6 @@ import { WorkView, reasonText } from "./work-view.js";
 /** @typedef {import("./table.js").Table} Table */
 
 const STAGES = /** @type {const} */ (["start", "columns", "work"]);
-const REQUESTS_PER_RECORD = 4;
 
 /** @type {typeof STAGES[number]} */
 let stage = "start";
@@ -97,7 +96,7 @@ function render() {
 /** The texts index.html holds in English. */
 function renderStatic() {
   document.title = t("page.title");
-  const values = { limit: DAILY_LIMIT, records: DAILY_LIMIT / REQUESTS_PER_RECORD };
+  const values = { limit: DAILY_LIMIT };
   for (const element of document.querySelectorAll("[data-t]")) {
     element.textContent = t(/** @type {any} */ (/** @type {HTMLElement} */ (element).dataset.t), values);
   }

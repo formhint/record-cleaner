@@ -33,7 +33,7 @@ const sk = {
 
   "cost.title": "Koľko to stojí",
   "cost.1": "Nič. Potrebujete API kľúč formhint, ktorý je zadarmo a má {limit} požiadaviek denne.",
-  "cost.2": "Každá skontrolovaná hodnota je jedna požiadavka: adresa, e-mail, telefón, IBAN a mená spolu s firmou. Za deň tak prejde {records} záznamov s adresou, e-mailom, telefónom a menom.",
+  "cost.2": "Každý záznam je jedna požiadavka bez ohľadu na to, koľko hodnôt sa v ňom skontroluje. Za deň tak prejde {limit} záznamov.",
   "cost.3": "Dlhší zoznam pokračuje na druhý deň, v otvorenej karte sám.",
 
   "error.xls": "Toto je starší formát .xls. Uložte súbor v Exceli ako .xlsx alebo CSV a vyberte ho znova.",
@@ -83,11 +83,9 @@ const sk = {
   "start2.button": "Spustiť",
   "start2.sample": "Ukázať výsledok",
   "start2.sample.note": "Sú to vymyslení zákazníci s nahranými odpoveďami. Nepotrebujete kľúč a nič sa neodošle.",
-  "start2.records": { one: "{n} záznam", few: "{n} záznamy", other: "{n} záznamov" },
-  "start2.requests": { one: "{n} požiadavka", few: "{n} požiadavky", other: "{n} požiadaviek" },
-  "start2.total": "{records}, {requests}.",
-  "start2.fits": "Zmestí sa to do jedného dňa na bezplatný kľúč, ktorý má {limit} požiadaviek denne.",
-  "start2.days": { one: "Bezplatný kľúč má {limit} požiadaviek denne, potrvá to {n} deň.", few: "Bezplatný kľúč má {limit} požiadaviek denne, potrvá to {n} dni.", other: "Bezplatný kľúč má {limit} požiadaviek denne, potrvá to {n} dní." },
+  "start2.records": { one: "{n} záznam.", few: "{n} záznamy.", other: "{n} záznamov." },
+  "start2.fits": "Každý je jedna požiadavka. Zmestí sa to do jedného dňa na bezplatný kľúč, ktorý má {limit} požiadaviek denne.",
+  "start2.days": { one: "Každý je jedna požiadavka a bezplatný kľúč ich má {limit} denne. Potrvá to {n} deň.", few: "Každý je jedna požiadavka a bezplatný kľúč ich má {limit} denne. Potrvá to {n} dni.", other: "Každý je jedna požiadavka a bezplatný kľúč ich má {limit} denne. Potrvá to {n} dní." },
   "start2.countries": "Nájdené krajiny: {list}.",
   "start2.nofields": "Vyberte aspoň jeden stĺpec na kontrolu.",
   "start2.nocity": "Adresy sa kontrolujú len spolu s mestom. Vyberte stĺpec, v ktorom je.",

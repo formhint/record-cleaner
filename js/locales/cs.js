@@ -33,7 +33,7 @@ const cs = {
 
   "cost.title": "Kolik to stojí",
   "cost.1": "Nic. Potřebujete API klíč formhint, který je zdarma a má {limit} požadavků denně.",
-  "cost.2": "Každá zkontrolovaná hodnota je jeden požadavek: adresa, e-mail, telefon, IBAN a jména společně s firmou. Za den tak projde {records} záznamů s adresou, e-mailem, telefonem a jménem.",
+  "cost.2": "Každý záznam je jeden požadavek bez ohledu na to, kolik hodnot se v něm zkontroluje. Za den tak projde {limit} záznamů.",
   "cost.3": "Delší seznam pokračuje další den, v otevřené kartě sám.",
 
   "error.xls": "Tohle je starší formát .xls. Uložte soubor v Excelu jako .xlsx nebo CSV a vyberte ho znovu.",
@@ -83,11 +83,9 @@ const cs = {
   "start2.button": "Spustit",
   "start2.sample": "Ukázat výsledek",
   "start2.sample.note": "Jsou to vymyšlení zákazníci s nahranými odpověďmi. Nepotřebujete klíč a nic se neodešle.",
-  "start2.records": { one: "{n} záznam", few: "{n} záznamy", other: "{n} záznamů" },
-  "start2.requests": { one: "{n} požadavek", few: "{n} požadavky", other: "{n} požadavků" },
-  "start2.total": "{records}, {requests}.",
-  "start2.fits": "Vejde se to do jednoho dne na bezplatný klíč, který má {limit} požadavků denně.",
-  "start2.days": { one: "Bezplatný klíč má {limit} požadavků denně, potrvá to {n} den.", few: "Bezplatný klíč má {limit} požadavků denně, potrvá to {n} dny.", other: "Bezplatný klíč má {limit} požadavků denně, potrvá to {n} dní." },
+  "start2.records": { one: "{n} záznam.", few: "{n} záznamy.", other: "{n} záznamů." },
+  "start2.fits": "Každý je jeden požadavek. Vejde se to do jednoho dne na bezplatný klíč, který má {limit} požadavků denně.",
+  "start2.days": { one: "Každý je jeden požadavek a bezplatný klíč jich má {limit} denně. Potrvá to {n} den.", few: "Každý je jeden požadavek a bezplatný klíč jich má {limit} denně. Potrvá to {n} dny.", other: "Každý je jeden požadavek a bezplatný klíč jich má {limit} denně. Potrvá to {n} dní." },
   "start2.countries": "Nalezené země: {list}.",
   "start2.nofields": "Vyberte aspoň jeden sloupec ke kontrole.",
   "start2.nocity": "Adresy se kontrolují jen spolu s městem. Vyberte sloupec, ve kterém je.",
