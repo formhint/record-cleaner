@@ -284,13 +284,14 @@ function leave() {
   show("start");
 }
 
+/** The first screen comes back only when the browser holds nothing any more: the tab may be closed right away. */
 async function remove() {
   work?.running?.abort();
   owner = null;
+  await store.clear();
   kept = undefined;
   work = view = table = source = null;
   show("start");
-  await store.clear();
 }
 
 function listen() {
