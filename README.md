@@ -1,6 +1,6 @@
 # formhint record cleaner
 
-**[formhint.github.io/record-cleaner](https://formhint.github.io/record-cleaner/)**
+**[record-cleaner.formhint.com](https://record-cleaner.formhint.com/)**
 
 A web page that cleans up a customer list. Give it a CSV or Excel file and it gives the file back with addresses, emails, phone numbers, IBANs and names corrected. Nothing to install: the page opens the file in your browser and has the values checked by the free [formhint API](https://formhint.com/docs/#correct), under your own key.
 
